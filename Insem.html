@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Filter</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input {
+            width: 300px;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+        ul { list-style: none; padding: 0; width: 300px; }
+        li { padding: 6px; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <h3>Live Search – Student List</h3>
+    <input type="text" id="searchBox" placeholder="Search student by name">
+    <ul id="studentList"></ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const students = [
+                "Ramesh", "Sita", "Arjun", "Priya",
+                "Vikram", "Ananya", "Rahul", "Sravani",
+                "Pranav", "Gireesh"
+            ];
+
+            const list = document.getElementById("studentList");
+            const search = document.getElementById("searchBox");
+
+            function showStudents(arr) {
+                list.innerHTML = "";
+                arr.forEach(name => {
+                    const li = document.createElement("li");
+                    li.textContent = name;
+                    list.appendChild(li);
+                });
+            }
+            showStudents(students);
+            search.addEventListener("input", function () {
+                const text = this.value.toLowerCase();
+                const filtered = students.filter(s =>
+                    s.toLowerCase().includes(text)
+                );
+                showStudents(filtered);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
